@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Safdar Sultan | S2 Editor — Portfolio</title>
-<meta name="description" content="Official 3D portfolio of Safdar Sultan (S2 Editor): CapCut video editor, realistic pencil sketch artist, and BSIT student from Kamalia, Pakistan.">
+<meta name="description" content="Official 3D portfolio of Safdar Sultan (S2 Editor): CapCut video editor, realistic pencil sketch artist, UKM Media Society editor, and BSIT student from Kamalia, Pakistan.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><rect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%2307091a%27/><text x=%2750%27 y=%2768%27 font-size=%2754%27 text-anchor=%27middle%27 fill=%27%234db3ff%27 font-family=%27sans-serif%27 font-weight=%27800%27>S2</text></svg>">
 <script>document.documentElement.className='js'</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,6 @@
   --my:50%;
 }
 *{box-sizing:border-box}
-/* Straight, clean smooth scrolling (no snapping/tilting circle effect) */
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.68 Manrope,system-ui,sans-serif;overflow-x:hidden}
 body::before{
@@ -36,7 +35,6 @@ body::before{
     radial-gradient(ellipse at 92% 30%,#ff5aa824,transparent 50%),
     radial-gradient(ellipse at 50% 100%,#4db3ff2d,transparent 58%);
 }
-/* Mouse-following background glow spotlight */
 #cursor-glow{
   position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(460px circle at var(--mx) var(--my), rgba(77,179,255,0.16), rgba(138,107,255,0.08) 40%, transparent 72%);
@@ -120,7 +118,7 @@ h1{
   filter:drop-shadow(0 10px 24px #4db3ff44);
 }
 .role{font-size:clamp(18px,3vw,24px);font-weight:600;color:var(--blue);min-height:1.6em;margin:0 0 12px}
-.lead{color:var(--muted);max-width:46ch;margin:0 0 26px}
+.lead{color:var(--muted);max-width:50ch;margin:0 0 26px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -154,7 +152,7 @@ h1{
 .tags{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px;transform:translateZ(40px)}
 .tags span{font-size:12px;font-weight:600;padding:3px 12px;border-radius:99px;background:#4db3ff1f;border:1px solid #4db3ff66}
 
-/* Sections (Straight vertical layout) */
+/* Sections */
 section{padding:84px 0;position:relative;display:block}
 section>.wrap{width:100%}
 section::before{
@@ -188,7 +186,7 @@ section::before{
 .sec{margin:0 0 28px}
 .sec small{display:block;color:var(--blue);letter-spacing:.28em;font-size:12px;font-weight:600;margin-bottom:6px;text-transform:uppercase}
 h2{font-size:clamp(28px,5.2vw,44px);margin:0;line-height:1.06;letter-spacing:-.01em}
-.sec p.sub{margin:8px 0 0;color:var(--muted);max-width:60ch;font-size:15px}
+.sec p.sub{margin:8px 0 0;color:var(--muted);max-width:62ch;font-size:15px}
 @media(max-width:760px){section{padding:56px 0}}
 
 .panel{
@@ -209,7 +207,7 @@ h2{font-size:clamp(28px,5.2vw,44px);margin:0;line-height:1.06;letter-spacing:-.0
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:22px 0 0}
 .chips li{border:1px solid var(--line);background:#ffffff0c;padding:4px 14px;border-radius:99px;font-size:13px}
 
-.cert img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;transform:translateZ(18px);cursor:zoom-in;background:#121430}
+.cert img{width:100%;height:auto;object-fit:contain;border-radius:12px;display:block;transform:translateZ(18px);cursor:zoom-in;background:#090b1d}
 .cert h3{margin-top:14px}
 .cert .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
 .cert a,.cert button.linkbtn{
@@ -217,15 +215,87 @@ h2{font-size:clamp(28px,5.2vw,44px);margin:0;line-height:1.06;letter-spacing:-.0
   background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;font-family:inherit;
 }
 
-/* Reviews */
-.reviews-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-.review-card img{width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:12px;display:block;cursor:zoom-in;background:#121430}
-.review-card p{margin-top:10px;font-size:13px;color:var(--muted);word-break:break-word}
+/* Continuous Vertical Marquee Reviews — Original Aspect Ratio, No Zoom/Crop */
+.marquee-stage{
+  position:relative;
+  height:640px;
+  overflow:hidden;
+  border-radius:22px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,#090c20d9,#060816e6);
+  padding:14px;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 10%,#000 90%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 10%,#000 90%,transparent 100%);
+}
+.marquee-cols{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  height:100%;
+  align-items:start;
+}
+@media(max-width:900px){.marquee-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.marquee-cols{grid-template-columns:1fr}.marquee-stage{height:560px}}
+.m-col{
+  position:relative;
+  overflow:hidden;
+  height:100%;
+  border-radius:16px;
+}
+.m-track{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  will-change:transform;
+}
+.m-col[data-dir="up"] .m-track{animation:scrollUp 28s linear infinite}
+.m-col[data-dir="down"] .m-track{animation:scrollDown 32s linear infinite}
+.m-col:hover .m-track,.m-col:focus-within .m-track{animation-play-state:paused}
+@keyframes scrollUp{
+  0%{transform:translateY(0)}
+  100%{transform:translateY(-50%)}
+}
+@keyframes scrollDown{
+  0%{transform:translateY(-50%)}
+  100%{transform:translateY(0)}
+}
+.m-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:10px;
+  box-shadow:0 12px 28px #0008;
+  transition:border-color .2s,transform .2s;
+}
+.m-card:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.m-card img{
+  width:100%;
+  height:auto;
+  max-width:100%;
+  object-fit:contain;
+  border-radius:11px;
+  display:block;
+  cursor:zoom-in;
+  background:#070918;
+}
+.m-card span{
+  display:block;
+  margin-top:8px;
+  font-size:12px;
+  color:var(--muted);
+  text-align:center;
+  word-break:break-word;
+}
 .review-empty{
   padding:28px;border:1px dashed #4db3ff55;border-radius:18px;background:#0e112988;
   color:var(--muted);font-size:15px;line-height:1.7;
 }
 .review-empty code{background:#ffffff14;padding:2px 7px;border-radius:6px;color:var(--cyan);font-size:13px}
+@media(prefers-reduced-motion:reduce){
+  .m-col .m-track{animation:none!important}
+  .marquee-stage{height:auto;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .m-col{overflow:visible;height:auto}
+}
 
 /* Social & Contact */
 .contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:start}
@@ -263,7 +333,7 @@ h2{font-size:clamp(28px,5.2vw,44px);margin:0;line-height:1.06;letter-spacing:-.0
   display:none;align-items:center;justify-content:center;padding:24px;
 }
 #lightbox.open{display:flex}
-#lightbox img{max-width:94vw;max-height:86vh;border-radius:14px;box-shadow:0 24px 70px #000c;border:1px solid var(--line)}
+#lightbox img{max-width:94vw;max-height:86vh;width:auto;height:auto;object-fit:contain;border-radius:14px;box-shadow:0 24px 70px #000c;border:1px solid var(--line)}
 #lightbox .lb-close{
   position:fixed;top:18px;right:20px;width:42px;height:42px;border-radius:50%;
   background:#ffffff18;border:1px solid var(--line);color:#fff;font-size:24px;
@@ -327,7 +397,7 @@ footer{padding:26px 0 42px;text-align:center;color:var(--muted);font-size:13px}
       <p class="kick">S2 EDITOR · KAMALIA, PAKISTAN</p>
       <h1 class="dp">Safdar<br>Sultan</h1>
       <p class="role" id="role" aria-label="Video Editor, Sketch Artist, BSIT Student">Video Editor</p>
-      <p class="lead">Video Editor | Sketch Artist | BSIT Student at the University of Kamalia. I edit short videos in CapCut, draw realistic black and white pencil portraits, and paint.</p>
+      <p class="lead">S2 Editor is also an editor at UKM Media Society, University of Kamalia. Video Editor | Sketch Artist | BSIT Student — I edit short videos in CapCut, draw realistic black and white pencil portraits, and paint.</p>
       <div class="btns">
         <a class="btn p" href="#reviews">Editing reviews</a>
         <a class="btn" href="#contact">Message me</a>
@@ -341,7 +411,7 @@ footer{padding:26px 0 42px;text-align:center;color:var(--muted);font-size:13px}
         </div>
         <h3 class="dp">Safdar Sultan</h3>
         <div class="brand">S2 EDITOR</div>
-        <p>BSIT Student · Kamalia, Pakistan</p>
+        <p>UKM Media Society Editor · Kamalia, Pakistan</p>
         <div class="tags"><span>CapCut</span><span>Sketching</span><span>AI</span></div>
       </div>
     </div>
@@ -355,11 +425,12 @@ footer{padding:26px 0 42px;text-align:center;color:var(--muted);font-size:13px}
     <div class="sec"><small>Who I am</small><h2 class="dp">About me</h2></div>
     <div class="g2" style="align-items:start">
       <div>
-        <p>I’m a Bachelor of Science in Information Technology student at the University of Kamalia. I edit short videos in CapCut, draw realistic black and white pencil portraits and paint.</p>
+        <p>I’m a Bachelor of Science in Information Technology student at the University of Kamalia, and S2 Editor also serves as an editor in the UKM Media Society at the University of Kamalia. I edit short videos in CapCut, draw realistic black and white pencil portraits and paint.</p>
         <p>I’m looking for practical experience where I can learn fast, take responsibility and work well in a team.</p>
       </div>
       <div class="panel">
         <dl class="facts">
+          <div><dt>Role</dt><dd>S2 Editor · UKM Media Society Editor</dd></div>
           <div><dt>Studying</dt><dd>BSIT, University of Kamalia (since 2025)</dd></div>
           <div><dt>Location</dt><dd>Kamalia, Pakistan</dd></div>
           <div><dt>Languages</dt><dd>Urdu, Punjabi, English</dd></div>
@@ -430,25 +501,25 @@ footer{padding:26px 0 42px;text-align:center;color:var(--muted);font-size:13px}
     <div class="sec"><small>Competitions &amp; recognition</small><h2 class="dp">Achievements</h2></div>
     <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(235px,1fr))">
       <article class="panel cert t3" data-tilt="8">
-        <img src="hadees-3rd-position.jpg" alt="3rd Position, Hadees Translation and Infographic Presentation Competition" style="object-position:center" loading="lazy" data-lb>
+        <img src="hadees-3rd-position.jpg" alt="3rd Position, Hadees Translation and Infographic Presentation Competition" loading="lazy" data-lb>
         <h3>3rd Position: Hadees Translation &amp; Infographic Competition</h3>
         <p>UKM Campus Discovery Day 2026 (8 September 2026), organized by the Department of Computer Science, University of Kamalia.</p>
         <div class="actions"><button class="linkbtn" type="button" data-open="hadees-3rd-position.jpg">View full size</button></div>
       </article>
       <article class="panel cert t3" data-tilt="8">
-        <img src="award-ukm-discovery-day.jpg" alt="Receiving the Certificate of Achievement at UKM Campus Discovery Day 2026" style="object-position:50% 52%" loading="lazy" data-lb>
+        <img src="award-ukm-discovery-day.jpg" alt="Receiving the Certificate of Achievement at UKM Campus Discovery Day 2026" loading="lazy" data-lb>
         <h3>Receiving the award</h3>
         <p>Collecting the Certificate of Achievement at UKM Campus Discovery Day 2026.</p>
         <div class="actions"><button class="linkbtn" type="button" data-open="award-ukm-discovery-day.jpg">View full size</button></div>
       </article>
       <article class="panel cert t3" data-tilt="8">
-        <img src="poster-competition.jpg" alt="Certificate of Participation, 14 August Independence Day Poster Competition 2026" style="object-position:center" loading="lazy" data-lb>
+        <img src="poster-competition.jpg" alt="Certificate of Participation, 14 August Independence Day Poster Competition 2026" loading="lazy" data-lb>
         <h3>Independence Day Poster Competition</h3>
         <p>Certificate of Participation, 14 August Independence Day Poster Competition 2026, University of Kamalia.</p>
         <div class="actions"><button class="linkbtn" type="button" data-open="poster-competition.jpg">View full size</button></div>
       </article>
       <article class="panel cert t3" data-tilt="8">
-        <img src="news-jang.jpg" alt="Featured in The News and Daily Jang" style="object-position:top" loading="lazy" data-lb>
+        <img src="news-jang.jpg" alt="Featured in The News and Daily Jang" loading="lazy" data-lb>
         <h3>Featured in The News / Daily Jang</h3>
         <p>Newspaper coverage of the Independence Day art poster competition at the University of Kamalia.</p>
         <div class="actions"><button class="linkbtn" type="button" data-open="news-jang.jpg">View full size</button></div>
@@ -457,21 +528,21 @@ footer{padding:26px 0 42px;text-align:center;color:var(--muted);font-size:13px}
   </div>
 </section>
 
-<!-- 06 LIVE EDITING REVIEWS (AUTO-LOADED FROM GITHUB reviews/ FOLDER) -->
+<!-- 06 LIVE CONTINUOUS MARQUEE EDITING REVIEWS -->
 <section id="reviews" data-n="06">
   <div class="wrap">
     <div class="sec">
       <small>Client feedback · Live from GitHub</small>
       <h2 class="dp">Editing Reviews</h2>
-      <p class="sub">Screenshots uploaded to the <strong>reviews/</strong> folder on GitHub appear here automatically — no code editing needed.</p>
+      <p class="sub">Screenshots from the <strong>reviews/</strong> folder on GitHub keep their original aspect ratio (1:1, portrait, or cropped) with no zoom/crop — hover any column to pause and click to zoom.</p>
     </div>
-    <div id="reviewsContainer" class="reviews-grid">
+    <div id="reviewsStage" class="marquee-stage">
       <div class="review-empty">Loading editing review screenshots from GitHub…</div>
     </div>
   </div>
 </section>
 
-<!-- 07 CONTACT + DIRECT MESSAGE (WHATSAPP & GMAIL) -->
+<!-- 07 CONTACT + DIRECT MESSAGE -->
 <section id="contact" data-n="07">
   <div class="wrap">
     <div class="sec"><small>Get in touch</small><h2 class="dp">Connect &amp; Message</h2></div>
@@ -516,7 +587,7 @@ footer{padding:26px 0 42px;text-align:center;color:var(--muted);font-size:13px}
   <img id="lbImg" src="" alt="Preview">
 </div>
 
-<footer>© <span id="yr">2026</span> Safdar Sultan · S2 Editor · Kamalia, Pakistan</footer>
+<footer>© <span id="yr">2026</span> Safdar Sultan · S2 Editor · UKM Media Society · Kamalia, Pakistan</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -524,14 +595,12 @@ footer{padding:26px 0 42px;text-align:center;color:var(--muted);font-size:13px}
   document.getElementById('yr').textContent = new Date().getFullYear();
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches, mx = 0, my = 0;
 
-  // Skip intro
   document.getElementById('skip').addEventListener('click', function(){
     document.getElementById('intro').style.display = 'none';
     this.style.display = 'none';
     document.querySelectorAll('.hero .g2>*').forEach(function(c){ c.style.animation = 'none'; });
   });
 
-  // 3D tilt cards on hover
   if(!still && matchMedia('(hover:hover)').matches){
     document.querySelectorAll('[data-tilt]').forEach(function(el){
       var m = +el.dataset.tilt;
@@ -551,7 +620,6 @@ footer{padding:26px 0 42px;text-align:center;color:var(--muted);font-size:13px}
     });
   }
 
-  // Straight scroll progress & active dot indicator (no tilting/rotating sections)
   var secs = [].slice.call(document.querySelectorAll('main>section'));
   var dots = [].slice.call(document.querySelectorAll('.dots a'));
   var cnt = document.getElementById('count'), pr = document.getElementById('prog');
@@ -573,8 +641,7 @@ footer{padding:26px 0 42px;text-align:center;color:var(--muted);font-size:13px}
   addEventListener('resize', upd);
   upd();
 
-  // Typing roles
-  var roles = ['Video Editor', 'Sketch Artist', 'BSIT Student', 'S2 Editor'];
+  var roles = ['Video Editor', 'Sketch Artist', 'UKM Media Society Editor', 'BSIT Student', 'S2 Editor'];
   var rl = document.getElementById('role');
   if(!still){
     var ri = 0, rj = roles[0].length, del = false;
@@ -588,7 +655,6 @@ footer{padding:26px 0 42px;text-align:center;color:var(--muted);font-size:13px}
     })();
   }
 
-  // Lightbox viewer
   var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg');
   function openLB(src){ lbImg.src = src; lb.classList.add('open'); }
   function closeLB(){ lb.classList.remove('open'); lbImg.src = ''; }
@@ -600,34 +666,59 @@ footer{padding:26px 0 42px;text-align:center;color:var(--muted);font-size:13px}
     if(e.target.matches('[data-open]')) openLB(e.target.getAttribute('data-open'));
   });
 
-  // Auto-load Editing Reviews directly from GitHub reviews/ folder
+  // Auto-load Editing Reviews into 3 continuous vertical marquee columns with original aspect ratio
   (function loadReviews(){
-    var box = document.getElementById('reviewsContainer');
+    var stage = document.getElementById('reviewsStage');
     var apiUrl = 'https://api.github.com/repos/safdarsultan/safdarsultan.github.io/contents/reviews';
+
+    function renderMarquee(items){
+      var colCount = innerWidth <= 560 ? 1 : (innerWidth <= 900 ? 2 : 3);
+      var dirs = ['up', 'down', 'up'];
+      var cols = Array.from({length: colCount}, function(){ return []; });
+      items.forEach(function(item, idx){
+        cols[idx % colCount].push(item);
+      });
+
+      var html = '<div class="marquee-cols">' + cols.map(function(list, cIdx){
+        var pool = list.length ? list : items;
+        var loopItems = pool.concat(pool);
+        if(loopItems.length < 4) loopItems = loopItems.concat(loopItems);
+        var cards = loopItems.map(function(f){
+          return '<article class="m-card">' +
+                   '<img src="' + f.url + '" alt="Editing review: ' + f.label + '" loading="lazy" data-lb onload="this.style.aspectRatio=this.naturalWidth+\'/\'+this.naturalHeight">' +
+                   '<span>' + f.label + '</span>' +
+                 '</article>';
+        }).join('');
+        return '<div class="m-col" data-dir="' + dirs[cIdx % dirs.length] + '">' +
+                 '<div class="m-track" style="animation-duration:' + (26 + cIdx * 5) + 's">' + cards + '</div>' +
+               '</div>';
+      }).join('') + '</div>';
+      stage.innerHTML = html;
+    }
+
     fetch(apiUrl)
       .then(function(res){
         if(!res.ok) throw new Error('Folder not found');
         return res.json();
       })
       .then(function(files){
-        var imgs = files.filter(function(f){
-          return f.type === 'file' && /\.(png|jpe?g|webp|gif)$/i.test(f.name);
-        });
+        var imgs = files
+          .filter(function(f){ return f.type === 'file' && /\.(png|jpe?g|webp|gif)$/i.test(f.name); })
+          .map(function(f){
+            return {
+              label: f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' '),
+              url: f.download_url || ('reviews/' + encodeURIComponent(f.name))
+            };
+          });
         if(!imgs.length){
-          box.innerHTML = '<div class="review-empty">No review screenshots uploaded yet. Upload images into the <code>reviews/</code> folder in your GitHub repo and they will appear here automatically.</div>';
+          stage.innerHTML = '<div class="review-empty">No review screenshots uploaded yet. Upload images into the <code>reviews/</code> folder in your GitHub repo and they will scroll here automatically in their original size.</div>';
           return;
         }
-        box.innerHTML = imgs.map(function(f){
-          var label = f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
-          var url = f.download_url || ('reviews/' + encodeURIComponent(f.name));
-          return '<article class="panel review-card">' +
-                   '<img src="' + url + '" alt="Editing review: ' + label + '" loading="lazy" data-lb>' +
-                   '<p>' + label + '</p>' +
-                 '</article>';
-        }).join('');
+        renderMarquee(imgs);
+        addEventListener('resize', function(){ renderMarquee(imgs); });
       })
       .catch(function(){
-        box.innerHTML = '<div class="review-empty">To display client editing reviews live here, create a folder named <code>reviews</code> in your GitHub repository (<code>safdarsultan/safdarsultan.github.io</code>) and upload your review screenshots (<code>.jpg</code>, <code>.png</code>, <code>.webp</code>). They will load automatically!</div>';
+        stage.innerHTML = '<div class="review-empty">Create a <code>reviews</code> folder in <code>safdarsultan/safdarsultan.github.io</code> and upload your editing review screenshots (<code>.jpg</code>, <code>.png</code>, <code>.webp</code>). They will automatically loop here with their original aspect ratio.</div>';
       });
   })();
 
@@ -665,7 +756,6 @@ footer{padding:26px 0 42px;text-align:center;color:var(--muted);font-size:13px}
     });
   })();
 
-  // Mouse cursor tracking for glowing background + 3D movement
   var rootStyle = document.documentElement.style;
   addEventListener('pointermove', function(e){
     mx = e.clientX/innerWidth - .5;
@@ -674,7 +764,6 @@ footer{padding:26px 0 42px;text-align:center;color:var(--muted);font-size:13px}
     rootStyle.setProperty('--my', e.clientY + 'px');
   }, {passive:true});
 
-  // Three.js 3D background (follows mouse arrow smoothly)
   if(typeof THREE === 'undefined') return;
   var cv = document.getElementById('gl');
   var R = new THREE.WebGLRenderer({canvas:cv, alpha:true, antialias:true});
